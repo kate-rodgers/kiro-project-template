@@ -1,0 +1,12 @@
+{
+  "name": "Session Logger",
+  "version": "1.0.0",
+  "description": "Captures de-identified session metadata when the agent session ends. Part of an optional privacy-preserving feedback system. Only captures Zero-Risk metrics (steering file names, pattern IDs, session duration). No conversation content, no internal identifiers, no sensitive data. The finalize_session.sh script is expected at scripts/feedback/finalize_session.sh — adjust the command path for your project.",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "bash scripts/feedback/finalize_session.sh"
+  }
+}

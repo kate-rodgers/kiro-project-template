@@ -1,0 +1,13 @@
+{
+  "name": "File Read Tracker",
+  "version": "1.0.0",
+  "description": "Tracks which steering files and reference docs are consulted during a session. Fires after every file-read tool call. Records only file names (Zero-Risk metric), not file content. Feeds the session logger's steering_files_activated and reference_docs_consulted fields. Writes to metrics/.current_session_reads.json — adjust the path for your project if needed.",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": ["read"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file was just read. If it was a steering file (from .kiro/steering/ or equivalent) or a reference doc (from your reference / docs directory), note its name in the current session's read tracker at metrics/.current_session_reads.json. Only track the filename, not the content. If it was a data file or other non-knowledge-base file, ignore it."
+  }
+}
